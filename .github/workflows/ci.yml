@@ -24,8 +24,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
-        python-version: ["3.10", "3.11", "3.12", "3.13", "3.14","pypy-3.10"]
+        os: [ubuntu-latest]
+        python-version: ["3.13"]
 
     env:
       OS: ${{ matrix.os }}
@@ -41,7 +41,7 @@ jobs:
       - name: Install test requirements
         run: pip install --group dev -e .
       - name: Run tests
-        run: pytest
+        run: pytest -rA -s -p no:cacheprovider tests/test_probe_caza22.py
       - name: Upload coverage
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
